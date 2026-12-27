@@ -36,6 +36,13 @@
 [data-promo-hidden] [data-promo-bar] {
   display: none;
 }
+/* On phones the bar takes height from the first screen; give it back from the
+   hero so its quote button stays above the bottom call bar. */
+@media (max-width: 639px) {
+  html:not([data-promo-hidden]) [data-promo-bar] ~ main [data-hero-content] {
+    padding-top: 2rem;
+  }
+}
 
 @layer utilities {
   /* Highlighted words in display lines. Decorative only; the words stay real text. */

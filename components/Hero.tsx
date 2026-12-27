@@ -38,7 +38,7 @@ export default function Hero() {
       <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: 'var(--hero-scrim-side)' }} />
       <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: 'var(--hero-scrim-bottom)' }} />
 
-      <div className="mx-auto w-full max-w-page px-4 pb-16 pt-24 lg:px-8 lg:pb-24 lg:pt-32">
+      <div data-hero-content="" className="mx-auto w-full max-w-page px-4 pb-16 pt-24 lg:px-8 lg:pb-24 lg:pt-32">
         <div className="max-w-3xl">
           <p className="font-heading text-display font-bold text-ink">
             <Highlight text={copy.brandLine.text} highlight={copy.brandLine.highlight} />

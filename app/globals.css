@@ -32,6 +32,11 @@
   }
 }
 
+/* Set on <html> before first paint when the sale bar was dismissed or has expired. */
+[data-promo-hidden] [data-promo-bar] {
+  display: none;
+}
+
 @layer utilities {
   /* Highlighted words in display lines. Decorative only; the words stay real text. */
   .text-spectrum {

@@ -4,9 +4,11 @@ import Footer from '@/components/Footer'
 import GoogleAdsTag from '@/components/GoogleAdsTag'
 import Header from '@/components/Header'
 import MobileCallBar from '@/components/MobileCallBar'
+import PromoBar from '@/components/PromoBar'
 import indexing from '@/indexing.json'
 import { config } from '@/lib/config'
 import { buildTitle, renderTitle, TITLE_TEMPLATE } from '@/lib/seo'
+import { promoHeadScript } from '@/lib/promo'
 import { lightVars } from '@/lib/theme-vars'
 import { bodyFont, headingFont } from './fonts'
 import './globals.css'
@@ -26,8 +28,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`} style={lightVars}>
+    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`} style={lightVars} suppressHydrationWarning={promoHeadScript !== null}>
       <head>
+        {promoHeadScript && <script dangerouslySetInnerHTML={{ __html: promoHeadScript }} />}
         <script defer src="https://www.alignandacquire.com/t/s/kalights-1789175572458.js"></script>
       </head>
       <body className="flex min-h-screen flex-col bg-bg pb-[4.5rem] text-ink lg:pb-0">
@@ -37,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+        <PromoBar />
         <Header />
         <main id="main" className="flex-1">
           {children}

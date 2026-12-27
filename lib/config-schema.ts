@@ -327,6 +327,20 @@ export const siteConfigSchema = z
     /** Google Ads conversion tracking, or null when the site runs none. */
     googleAds: googleAds.nullable(),
 
+    /**
+     * Sitewide sale bar above the header. Omitted or enabled: false renders
+     * nothing. The bar also hides itself once endDate (Pacific time) has passed.
+     */
+    promo: z
+      .object({
+        enabled: z.boolean(),
+        message: z.string().min(10),
+        linkText: z.string().min(2),
+        /** Last day the offer runs, YYYY-MM-DD. */
+        endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD'),
+      })
+      .optional(),
+
     /** Full origin including https:// and www. when www is the primary host. No trailing slash. */
     domain: z
       .string()

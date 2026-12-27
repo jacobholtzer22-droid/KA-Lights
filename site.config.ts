@@ -10,6 +10,14 @@ import type { SiteConfigInput } from './lib/config-schema'
  */
 const siteConfig = {
   // Confirmed from the platform Business row cmtxoxv570000jv04ioz7a514. Copied character for character.
+  // New Year sale bar. Off until enabled is true; hides itself after endDate.
+  promo: {
+    enabled: false,
+    message: 'New Year Sale: $200 off permanent light installs of $1,500+ booked by Jan 31.',
+    linkText: 'Get a quote',
+    endDate: '2027-01-31',
+  },
+
   businessSlug: 'kalights-1789175572458',
 
   // The registered entity. It appears in the footer copyright, the privacy policy, and
